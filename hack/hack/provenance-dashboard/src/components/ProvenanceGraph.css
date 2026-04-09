@@ -1,0 +1,81 @@
+.graph-container {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.custom-node {
+    padding: 16px;
+    border-radius: 8px;
+    background: rgba(20, 15, 30, 0.9);
+    border: 1px solid var(--accent-cyan);
+    color: var(--text-main);
+    text-align: left;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    width: 250px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+.custom-node:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 240, 255, 0.4);
+}
+
+.custom-node.selected {
+    box-shadow: 0 0 25px rgba(0, 240, 255, 0.8) !important;
+    border-width: 2px;
+}
+
+.custom-node.tampered {
+    border-color: var(--accent-red) !important;
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.6) !important;
+    background: rgba(35, 10, 15, 0.9);
+}
+
+.custom-node.tampered.selected {
+    box-shadow: 0 0 35px rgba(255, 51, 102, 0.9) !important;
+}
+
+.custom-node .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.custom-node .title {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.custom-node .body {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+}
+
+.custom-node .hash-label {
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.custom-node .hash-value {
+    color: var(--accent-cyan);
+    word-break: break-all;
+    opacity: 0.9;
+}
+
+.custom-node.tampered .hash-value {
+    color: var(--accent-red);
+    text-decoration: line-through;
+}
+
+.custom-node.tampered .header svg {
+    color: var(--accent-red) !important;
+}
